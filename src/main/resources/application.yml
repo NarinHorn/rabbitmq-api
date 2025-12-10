@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: rabbitmq-api
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: admin
+    virtual-host: /
+
+    # Connection configuration
+    connection-timeout: 30000
+
+    # Publisher confirms
+    publisher-confirm-type: correlated
+    publisher-returns: true
+
+    # Listener configuration
+    listener:
+      simple:
+        acknowledge-mode: auto
+        prefetch: 1
+        retry:
+          enabled: true
+          initial-interval: 3000
+          max-attempts: 3
+          multiplier: 2
+
+    # Template configuration
+    template:
+      retry:
+        enabled: true
+        initial-interval: 1000
+        max-attempts: 3
+        multiplier: 2
+
+# Custom queue names
+rabbitmq:
+  queue:
+    name: demo.queue
+  exchange:
+    name: demo.exchange
+  routing:
+    key: demo.routing.key
